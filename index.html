@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><title>นัดปรึกษาหมอต้อม</title>
 <meta name="claude:search" content="หน้าขอนัดพบศัลยแพทย์หัวใจและทรวงอก คนไข้ตรวจอาการฉุกเฉินก่อน แล้วเลือกเรื่อง วัน เวลา กรอกชื่อและเบอร์โทร รับรหัสนัด และเลื่อนหรือยกเลิกได้ มีภาพหมอหน้าศูนย์หัวใจ โรคที่ผ่าตัด สิทธิการรักษา 8 ขั้นตอน และราคาแพ็กเกจ แถบสีม่วงเข้ม พื้นชมพูอ่อน Appointment booking form.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@600&family=IBM+Plex+Sans+Thai+Looped:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17101f);--ink:light-dark(#21152e,#f3edf9);--mut:light-dark(#62566f,#b9adc7);--top:#46246f;--soft:light-dark(#f1eaf8,#2a1d39);--line:light-dark(#cfc2dd,#4b3a5f);--pri:light-dark(#46246f,#d9bdfb);--on:light-dark(#fff,#24123a);--red:#b3132b;--sel:#ffd34e;--pink:light-dark(#fde8ef,#3a1a29);--price:light-dark(#b32d66,#ff9cc3)}
@@ -65,7 +65,7 @@ footer{border-top:1px solid var(--line);max-width:640px;margin:auto;padding:18px
 const app=document.getElementById('app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const WDS=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'],WDL=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'],MS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const wd=d=>new Date(d+'T00:00:00Z').getUTCDay(),long=d=>`วัน${WDL[wd(d)]}ที่ ${+d.slice(8)} ${MS[+d.slice(5,7)-1]} ${+d.slice(0,4)+543}`;
-const CFG=window.CFG||{};let idToken=()=>null;
+const CFG=window.CFG||{};if(CFG.test)document.getElementById('demo').innerHTML='<p style="background:#ffd34e;color:#24123a;padding:12px 16px;text-align:center;font-weight:600">กำลังทดสอบระบบ ยังไม่เปิดรับนัดจริง นัดหมอต้อม โทร 074-272-800</p>';let idToken=()=>null;
 const call=async(fn,...args)=>{if(window.demoServer)return window.demoServer[fn](...args);const r=await fetch(CFG.api,{method:'POST',body:JSON.stringify({fn,args,token:idToken()})});if(!r.ok)throw Error(r.status);return r.json()};
 /* เปิดจาก LINE: รู้ว่าเป็นใครจึงแจ้งผลกลับทาง LINE ได้ ถ้าเปิดจากเบราว์เซอร์ธรรมดาก็นัดได้ แต่แจ้งทางโทรศัพท์ */
 const openLine=async()=>{if(!CFG.liff||window.demoServer)return;try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://static.line-scdn.net/liff/edge/2/sdk.js';s.onload=ok;s.onerror=no;document.head.append(s);setTimeout(no,8000)});await liff.init({liffId:CFG.liff});idToken=()=>liff.isLoggedIn()?liff.getIDToken():null}catch(x){console.warn('LINE',x)}};
